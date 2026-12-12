@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentosssss Credit</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 22px;
+  background: #101018;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a78bfa;
+  margin: 15px 0 35px;
+}
+h1 {
+  font-size: 29px;
+}
+p {
+  color: #aaa;
+  line-height: 1.5;
+}
+.card {
+  background: #1c1b29;
+  padding: 20px;
+  border-radius: 17px;
+  margin: 15px 0;
+}
+button {
+  background: #8055e8;
+  color: white;
+  border: 0;
+  padding: 15px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 16px;
+  margin-top: 12px;
+}
+input, select {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0 18px;
+  border: 1px solid #444;
+  background: #252432;
+  color: white;
+  border-radius: 10px;
+}
+label {
+  color: #ccc;
+  font-size: 14px;
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+}
+nav {
+  display: flex;
+  gap: 6px;
+  margin-top: 25px;
+}
+nav button {
+  font-size: 12px;
+  padding: 12px 4px;
+}
+small {
+  color: #aaa;
+}
+</style>
+</head>
+<body>
+<header>AGENTOSSSSS CREDIT</header>
+
+<div class="page active" id="home">
+<h1>Кредиты онлайн</h1>
+<p>Подберите подходящее кредитное предложение.</p>
+<div class="card">
+<h2>Кредитные предложения</h2>
+<p>Сравнивайте варианты наших партнёров.</p>
+<button onclick="show('offers')">
+Смотреть предложения
+</button>
+</div>
+<div class="card">
+<h2>Нужен кредит?</h2>
+<p>Заполните анкету для рассмотрения.</p>
+<button onclick="show('form')">
+Подать заявку
+</button>
+</div>
+</div>
+
+<div class="page" id="offers">
+<h1>Кредитные предложения</h1>
+
+<div class="card">
+<h3>Предложение №1</h3>
+<p>До 5 000 000 ֏</p>
+<small>Демонстрационный пример, не предложение банка.</small>
+</div>
+
+<div class="card">
+<h3>Предложение №2</h3>
+<p>До 10 000 000 ֏</p>
+<small>Демонстрационный пример, не предложение банка.</small>
+</div>
+
+<button onclick="show('form')">
+Подать заявку
+</button>
+</div>
+
+<div class="page" id="form">
+<h1>Анкета клиента</h1>
+
+<form id="application">
+
+<label>Имя и фамилия</label>
+<input name="name" required placeholder="Введите имя">
+
+<label>Телефон</label>
+<input name="phone" type="tel" required placeholder="+374">
+
+<label>Сумма кредита (AMD)</label>
+<input name="amount" type="number" required min="1" placeholder="5000000">
+
+<label>Срок кредитования</label>
+<select name="term">
+<option>12 месяцев</option>
+<option>24 месяца</option>
+<option>36 месяцев</option>
+<option>60 месяцев</option>
+</select>
+
+<label>
+<input type="checkbox" required style="width:auto">
+Я согласен на обработку и передачу моих данных выбранным партнёрам.
+</label>
+
+<button type="submit">Отправить заявку</button>
+
+</form>
+<p id="result"></p>
+</div>
+
+<div class="page" id="profile">
+<h1>Мои заявки</h1>
+<p>История заявок появится после подключения базы данных.</p>
+</div>
+
+<nav>
+<button onclick="show('home')">Главная</button>
+<button onclick="show('offers')">Предложения</button>
+<button onclick="show('form')">Анкета</button>
+<button onclick="show('profile')">Мои заявки</button>
+</nav>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(function(page) {
+    page.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+document.getElementById('application').addEventListener('submit', function(e) {
+  e.preventDefault();
+  document.getElementById('result').textContent =
+    'Демо-режим: отправка заявок пока не подключена.';
+});
